@@ -78,6 +78,10 @@ def project_root(review_dir):
     return Path.cwd()
 
 
+# state.yaml's status after each step (SKILL.md); the gate runs after routing.
+STEPS = ["intake", "trace", "inventory", "checkpoint", "review", "package", "routing", "gate", "complete"]
+
+
 def check(review_dir):
     d = Path(review_dir)
     gaps, notes = [], []
@@ -95,6 +99,12 @@ def _check(d, gaps, notes):
     files = (state.get("submittal") or {}).get("files") or []
     if not files:
         gaps.append("state.yaml: submittal.files is empty")
+    status = state.get("status")
+    if status not in STEPS:
+        gaps.append(f"state.yaml: status {status!r} is not one of {STEPS}")
+    elif STEPS.index(status) < STEPS.index("routing"):
+        gaps.append(f"state.yaml: status is {status!r}, but the gate runs after Step 7. Each step sets status as its "
+                    "last action; set the status of the last step you completed ('routing') before the gate")
 
     trace = load_json(d / "trace.json", None)
     inventory = load_json(d / "inventory.json", None)

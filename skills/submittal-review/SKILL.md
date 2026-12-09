@@ -201,6 +201,7 @@ Set `status: routing` in `state.yaml`.
 ```
 
 It fails when any of these is true:
+- `state.yaml`'s status is earlier than `routing` (each step must record itself when it ends, so a restart resumes at the right step);
 - an element in the trace is missing from the inventory, or a missing element has no completeness finding;
 - a submitted element has no review record;
 - a governing reference is unaccounted for or still `todo`;
