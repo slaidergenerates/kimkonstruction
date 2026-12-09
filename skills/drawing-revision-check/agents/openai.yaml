@@ -1,0 +1,6 @@
+interface:
+  display_name: "kimkonstruction-drawing-revision-check"
+  short_description: "Reconcile a new drawing issue against the drawing log: revisions, title blocks, superseded and missing sheets, queries."
+  default_prompt: "Use drawing-revision-check for this task."
+policy:
+  allow_implicit_invocation: true

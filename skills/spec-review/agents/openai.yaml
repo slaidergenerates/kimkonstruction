@@ -1,0 +1,6 @@
+interface:
+  display_name: "kimkonstruction-spec-review"
+  short_description: "Review a specification section against itself, Division 01, related sections and the drawings; report and log conflicts and gaps."
+  default_prompt: "Use spec-review for this task."
+policy:
+  allow_implicit_invocation: true

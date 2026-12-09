@@ -1,0 +1,23 @@
+{
+  "name": "kimkonstruction",
+  "displayName": "Kim Konstruction",
+  "version": "0.1.0",
+  "description": "Kim, a Project Engineer agent for Claude Code: reads plans, reviews specs, compares submittals to the drawings and specs, and drafts RFIs, with every finding cited to the sheet, detail or spec article it came from.",
+  "author": {
+    "name": "slaidergenerates",
+    "url": "https://github.com/slaidergenerates"
+  },
+  "homepage": "https://github.com/slaidergenerates/kimkonstruction",
+  "repository": "https://github.com/slaidergenerates/kimkonstruction",
+  "license": "MIT",
+  "keywords": [
+    "construction",
+    "aec",
+    "drawings",
+    "plans",
+    "specifications",
+    "submittals",
+    "rfi",
+    "project-engineer"
+  ]
+}
