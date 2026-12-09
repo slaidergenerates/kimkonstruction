@@ -1,0 +1,17 @@
+{
+  "name": "kimkonstruction",
+  "owner": {
+    "name": "slaidergenerates",
+    "url": "https://github.com/slaidergenerates"
+  },
+  "metadata": {
+    "description": "Kim, a construction Project Engineer agent for Claude Code: plans, specs, submittals and RFIs."
+  },
+  "plugins": [
+    {
+      "name": "kimkonstruction",
+      "source": "./",
+      "description": "Kim reads plans, reviews specs, compares submittals to the drawings and specs, and drafts RFIs."
+    }
+  ]
+}

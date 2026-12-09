@@ -1,0 +1,30 @@
+# Dev and deprecated skills (not shipped)
+.claude/skills/_dev/
+.claude/skills/_deprecated_*/
+skills/_dev/
+skills/_deprecated_*/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Construction project working data (generated per project at runtime)
+.construction/
+
+# Sample project outputs written while trying the skills
+examples/sample-project/.construction/
+examples/sample-project/*.docx
+examples/sample-project/*.xlsx
+examples/sample-project/RFI Log.csv
+examples/sample-project/**/* - GC Review.xlsx
+examples/sample-project/**/* - GC Markup.pdf
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Kim Konstruction — setup
+# Prepares the toolkit's Python environment up front, so the first skill run
+# doesn't stop to install it. Optional: tools/construction-python does the same
+# on first use. On Windows, run it from Git Bash.
+#
+# Usage:
+#   ./setup            Create or update ~/.construction-skills/venv from requirements.txt
+#
+# It writes only ~/.construction-skills/ (the venv and a config file holding its
+# Python path). It installs nothing into Claude Code: install the plugin from the
+# marketplace, or load this checkout with `claude --plugin-dir <path>` (README).
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+case "${1:-}" in
+  "") ;;
+  -h|--help) sed -n '4,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+  *) echo "Unknown option: $1 (see ./setup --help)"; exit 1 ;;
+esac
+
+echo "=== Kim Konstruction setup ==="
+chmod +x "$SCRIPT_DIR/tools/"* "$SCRIPT_DIR/dev/"* 2>/dev/null || true
+mkdir -p "$HOME/.construction-skills"
+
+VENV_PYTHON="$(CONSTRUCTION_SKILLS_NO_BOOTSTRAP=0 "$SCRIPT_DIR/tools/construction-python" "$SCRIPT_DIR/tools/print_python.py")" || VENV_PYTHON=""
+case "$VENV_PYTHON" in
+  *.construction-skills*venv*) ;;
+  *)
+    echo "ERROR: could not create the Python environment (see messages above)."
+    echo "Install Python 3.10+ and re-run, or see docs/TROUBLESHOOTING.md."
+    exit 1
+    ;;
+esac
+"$SCRIPT_DIR/tools/construction-config" set python_path "$VENV_PYTHON" >/dev/null 2>&1 || true
+
+echo "Python environment: $VENV_PYTHON"
+echo "Version: $(cat "$SCRIPT_DIR/VERSION" 2>/dev/null || echo unknown)"
+echo ""
+echo "Next: open Claude Code in your project folder with this plugin loaded:"
+echo "  claude --plugin-dir \"$SCRIPT_DIR\" --agent kimkonstruction:kim"
+echo "or install it from the marketplace (README, Install)."
